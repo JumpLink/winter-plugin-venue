@@ -136,4 +136,23 @@ class FeedBuilderTest extends TestCase
         $this->assertArrayNotHasKey('version', $ld);
         $this->assertArrayNotHasKey('timeZone', $ld);
     }
+
+    public function testSchemaTypeComesFromTheSettingAndFallsBackToRestaurant(): void
+    {
+        $this->assertSame('Hotel', FeedBuilder::schemaType('Hotel'));
+        $this->assertSame('Restaurant', FeedBuilder::schemaType('Restaurant'));
+        $this->assertSame('Restaurant', FeedBuilder::schemaType(null));
+        $this->assertSame('Restaurant', FeedBuilder::schemaType('Castle'));
+        // Installations from before `type` existed keep their saved free-text type.
+        $this->assertSame('CafeOrCoffeeShop', FeedBuilder::schemaType(null, 'CafeOrCoffeeShop'));
+        $this->assertSame('Hotel', FeedBuilder::schemaType('Hotel', 'CafeOrCoffeeShop'));
+        $this->assertSame('Restaurant', FeedBuilder::schemaType(null, '<script>'));
+    }
+
+    public function testJsonLdUsesTheGivenType(): void
+    {
+        $feed = FeedBuilder::build($this->venue, [], [], [], []);
+
+        $this->assertSame('Hotel', FeedBuilder::jsonLd($feed, FeedBuilder::schemaType('Hotel'))['@type']);
+    }
 }
