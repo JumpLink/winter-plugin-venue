@@ -15,6 +15,6 @@ class Settings extends Model
         $this->time_zone = 'Europe/Berlin';
         $this->language = 'de';
         $this->currency = 'EUR';
-        $this->schema_type = 'Restaurant';
+        $this->type = 'Restaurant';
     }
 }

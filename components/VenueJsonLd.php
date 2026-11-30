@@ -18,7 +18,7 @@ class VenueJsonLd extends ComponentBase
 
     public function json(): string
     {
-        $type = Settings::get('schema_type') ?: 'Restaurant';
+        $type = FeedBuilder::schemaType(Settings::get('type'), Settings::get('schema_type'));
 
         return json_encode(
             FeedBuilder::jsonLd(VenueFeed::current(), $type),

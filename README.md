@@ -41,6 +41,29 @@ reader: see the
 The plugin does not decide what is valid today. It writes the validity dates, and the reader applies
 them in the venue's time zone. Inactive menus are left out of the feed.
 
+### Extend the feed from another plugin
+
+After the feed is built, the plugin fires `jumplink.venue.extendFeed` with the feed **by
+reference**. A listener adds parts to it, for example hotel rooms (`containsPlace`) or check-in
+times:
+
+```php
+Event::listen('jumplink.venue.extendFeed', function (array &$feed) {
+    $feed['checkinTime'] = '15:00';
+    $feed['containsPlace'][] = [
+        '@type' => 'HotelRoom',
+        'name' => 'Double room',
+        'description' => 'Sea view, balcony.',
+    ];
+});
+```
+
+Take the parameter as `array &$feed`; without the `&` your changes are lost. The listener must
+write only public information in the format of the reader.
+
+Set **Settings → Venue → Kind of business** to `Hotel` when the venue is a hotel. It becomes the
+schema.org type of the JSON-LD (`Restaurant` by default).
+
 Point sprechstunde at the address shown under **Settings → Venue** (source kind `feed`).
 
 ## On the website

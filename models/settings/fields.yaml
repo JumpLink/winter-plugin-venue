@@ -31,10 +31,14 @@ fields:
     currency:
         label: jumplink.venue::lang.settings.currency
         span: auto
-    schema_type:
-        label: jumplink.venue::lang.settings.schema_type
+    type:
+        label: jumplink.venue::lang.settings.type
+        type: dropdown
         span: auto
-        comment: jumplink.venue::lang.settings.schema_type_comment
+        options:
+            Restaurant: jumplink.venue::lang.settings.type_restaurant
+            Hotel: jumplink.venue::lang.settings.type_hotel
+        comment: jumplink.venue::lang.settings.type_comment
     feed_url:
         label: jumplink.venue::lang.settings.feed_url
         type: partial

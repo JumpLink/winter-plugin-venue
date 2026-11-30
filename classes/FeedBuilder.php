@@ -48,6 +48,24 @@ class FeedBuilder
         ]);
     }
 
+    /** The kinds of business a venue can be; the schema.org type of its JSON-LD. */
+    public const TYPES = ['Restaurant', 'Hotel'];
+
+    /**
+     * The JSON-LD type from the `type` setting. `$legacy` is the free-text `schema_type` that
+     * installations saved before `type` existed; it only applies while `type` was never saved.
+     */
+    public static function schemaType($type, $legacy = null): string
+    {
+        $type = self::text($type);
+        if ($type !== null && in_array($type, self::TYPES, true)) {
+            return $type;
+        }
+        $legacy = self::text($legacy);
+
+        return $legacy !== null && preg_match('/^[A-Za-z]+$/', $legacy) ? $legacy : 'Restaurant';
+    }
+
     /** schema.org without the feed-only extension (`faq`, `version`), for a page's JSON-LD. */
     public static function jsonLd(array $feed, string $type = 'Restaurant'): array
     {
